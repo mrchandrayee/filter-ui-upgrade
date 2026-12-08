@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Basic and premium responsive filter UI with searchable fields, active filter chips and date presets.">
+<title>Filter UI Upgrade</title><link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+  <header class="hero"><h1>FILTER UI UPGRADE</h1><p>HTML | CSS</p></header>
+
+  <section class="demo basic-demo">
+    <h2>BASIC FILTER UI</h2>
+    <form class="basic-filter filter-row" id="basic-form">
+      <label class="field"><span>Search</span><input id="basic-search" placeholder="Search..." value="as"></label>
+      <label class="field"><span>Category</span><select id="basic-category"><option value="">All Categories</option><option>Design</option><option>Development</option><option>Marketing</option><option>Sales</option></select></label>
+      <label class="field"><span>Status</span><select id="basic-status"><option value="">All Statuses</option><option>Active</option><option>Pending</option><option>Completed</option><option>Archived</option></select></label>
+      <label class="field date-field"><span>Date Range</span><input id="basic-date" type="text" value="01/05/2024 - 31/05/2024" aria-label="Date range"></label>
+      <button class="search-btn" type="submit">Search</button>
+    </form>
+    <p class="basic-result" id="basic-result" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="demo premium-demo">
+    <h2>PREMIUM FILTER UI</h2>
+    <div class="premium-panel">
+      <div class="premium-header">
+        <div class="header-left">
+          <span class="filter-symbol" aria-hidden="true">☷</span>
+          <h3>Filters</h3>
+          <span class="active-count" id="active-count">4 Active</span>
+        </div>
+        <div class="header-actions">
+          <button class="clear-btn" id="clear-all" type="button">Clear All</button>
+          <button class="apply-btn" id="apply-filters" type="button">Apply Filters</button>
+        </div>
+      </div>
+      <div class="premium-grid">
+        <label class="field premium-field"><span>Search</span><div class="input-box"><span class="field-icon">⌕</span><input id="premium-search" value="test" placeholder="Search..."><button class="clear-input" id="clear-search" type="button" aria-label="Clear search">×</button></div></label>
+        <label class="field premium-field"><span>Category</span><div class="select-box"><span class="field-icon">♧</span><select id="premium-category"><option value="">All Categories</option><option selected>Design</option><option>Development</option><option>Marketing</option><option>Sales</option></select></div></label>
+        <label class="field premium-field"><span>Status</span><div class="select-box"><span class="field-icon">◉</span><select id="premium-status"><option value="">All Statuses</option><option selected>Active</option><option>Pending</option><option>Completed</option><option>Archived</option></select></div></label>
+        <div class="field premium-field date-picker-field">
+          <span>Date Range</span>
+          <button class="select-box date-trigger" id="date-trigger" type="button" aria-expanded="false"><span class="field-icon">▦</span><span id="date-label">Last 30 Days</span><span class="small-chevron">⌄</span></button>
+          <div class="date-menu" id="date-menu" hidden>
+            <button type="button" data-range="Today">Today</button>
+            <button type="button" data-range="Last 7 Days">Last 7 Days</button>
+            <button class="selected" type="button" data-range="Last 30 Days">Last 30 Days</button>
+            <button type="button" data-range="Custom">Custom</button>
+          </div>
+        </div>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip category-chip" data-chip="category" type="button">Category : Design <span>×</span></button>
+        <button class="chip status-chip" data-chip="status" type="button">Status : Active <span>×</span></button>
+        <button class="chip date-chip" data-chip="date" type="button">Date : Today <span>×</span></button>
+        <button class="chip priority-chip" data-chip="priority" type="button">Priority : High <span>×</span></button>
+      </div>
+      <div class="custom-dates" id="custom-dates" hidden>
+        <label>From <input type="date" id="date-from"></label>
+        <label>To <input type="date" id="date-to"></label>
+      </div>
+      <p class="premium-result" id="premium-result" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="code-panels" aria-label="HTML and CSS source previews">
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span></header>
+      <pre><code>&lt;div class="premium-header"&gt;
+  &lt;div class="header-left"&gt;
+    &lt;div class="filter-icon"&gt;☷&lt;/div&gt;
+    &lt;h3&gt;Filters&lt;/h3&gt;
+    &lt;span class="active-count"&gt;4 Active&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="header-right"&gt;
+    &lt;button class="clear-btn"&gt;Clear All&lt;/button&gt;
+    &lt;button class="apply-btn"&gt;Apply Filters&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+    </article>
+    <article class="code-panel"><header><span class="dots"><i></i><i></i><i></i></span></header>
+      <pre><code>.input-box,
+.dropdown-btn {
+  height: 40px;
+  border: 1px solid #dde2ec;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  transition: .3s;
+}
+.input-box:hover,
+.dropdown-btn:hover {
+  border-color: #7c5cff;
+}</code></pre>
+    </article>
+  </section>
+  <footer>FOLLOW FOR MORE UI INSPIRATION 🚀</footer>
+</main>
+<script src="js/app.js"></script>
+</body>
+</html>
